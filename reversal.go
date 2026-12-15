@@ -19,6 +19,6 @@ func MinimumChange(a,b Decision,w []float64,bounds []Range)([]float64,float64,er
  need:=sa-sb;if math.IsInf(need,0){return nil,0,fmt.Errorf("gap overflow")};if need<=0{return result,0,nil}
  sort.SliceStable(options,func(i,j int)bool{return math.Abs(options[i].gain)>math.Abs(options[j].gain)})
  cost:=0.0
- for _,o:=range options{amount:=math.Min(o.capacity,need/math.Abs(o.gain));result[o.index]+=math.Copysign(amount,o.gain);cost+=amount;need-=amount*math.Abs(o.gain);if need<=1e-12*math.Max(1,math.Abs(sa-sb)){return result,cost,nil}}
+ for _,o:=range options{amount:=math.Min(o.capacity,need/math.Abs(o.gain));result[o.index]+=math.Copysign(amount,o.gain);cost+=amount;need-=amount*math.Abs(o.gain);if need<=0{ return result,cost,nil }}
  return nil,0,fmt.Errorf("boundary unreachable within bounds")
 }
